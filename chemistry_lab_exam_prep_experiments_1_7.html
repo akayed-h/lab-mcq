@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemistry Lab Exam Prep: Experiments 1–7 (EWU Lab Manual)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+    .option-btn {
+      transition: all 0.16s ease-in-out;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateX(3px);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .explanation-box {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Sticky Control Bar -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-400">
+            <span>East West University • Chemistry Lab Manual</span>
+            <span class="px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">56 High-Yield MCQs</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">
+            Chemistry Lab Exam Prep: Experiments 1–7
+          </h1>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button
+            id="btn-reveal-all"
+            onclick="revealAllAnswers()"
+            class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 active:bg-teal-700 text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            Reveal All Answers
+          </button>
+
+          <button
+            id="btn-hide-all"
+            onclick="hideAllAnswers()"
+            class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 active:bg-slate-800 text-slate-100 text-sm font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+            Hide Answers
+          </button>
+
+          <button
+            id="btn-reset"
+            onclick="resetQuiz()"
+            class="px-3.5 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-500 active:bg-rose-700 text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Quiz
+          </button>
+
+          <button
+            id="btn-download"
+            onclick="downloadSelfContainedHTML()"
+            class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 text-sm font-bold shadow-md transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download Webpage (.html)
+          </button>
+        </div>
+      </div>
+
+      <!-- Scoreboard & Search Row -->
+      <div class="mt-4 pt-3 border-t border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <div class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 flex items-center gap-1.5">
+            <span class="text-slate-400">Showing:</span>
+            <span id="stat-showing" class="font-bold text-white">56</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-emerald-950/80 border border-emerald-700/50 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-emerald-300">Correct:</span>
+            <span id="stat-correct" class="font-bold text-emerald-200">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-rose-950/80 border border-rose-700/50 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="text-rose-300">Incorrect:</span>
+            <span id="stat-incorrect" class="font-bold text-rose-200">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 flex items-center gap-1.5">
+            <span class="text-slate-400">Unanswered:</span>
+            <span id="stat-unanswered" class="font-bold text-slate-200">56</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-indigo-950/90 border border-indigo-600/50 flex items-center gap-1.5">
+            <span class="text-indigo-300">Accuracy:</span>
+            <span id="stat-score" class="font-bold text-indigo-200">0%</span>
+          </div>
+        </div>
+
+        <!-- Quick Keyword Search -->
+        <div class="relative w-full md:w-72">
+          <input
+            type="text"
+            id="search-input"
+            oninput="handleSearch(this.value)"
+            placeholder="Search formula, indicator, term..."
+            class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Box (No alert() used) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-slate-900 text-white border border-teal-500/50 shadow-2xl rounded-xl px-4 py-3 flex items-center gap-3 max-w-sm">
+      <div class="w-8 h-8 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div>
+        <p id="toast-title" class="text-sm font-bold text-white">Downloaded Successfully</p>
+        <p id="toast-msg" class="text-xs text-slate-300 mt-0.5">Saved as Chemistry_Lab_MCQ_Exam_Prep.html</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 flex-1">
+
+    <!-- Experiment Filter Tabs -->
+    <section class="mb-6 no-print">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Filter by Lab Experiment</h2>
+        <span id="active-exp-desc" class="text-xs font-medium text-teal-700 hidden sm:inline">Showing all 7 experiments from the lab manual</span>
+      </div>
+      <div id="filter-tabs" class="flex flex-wrap gap-2">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Quick Formula & Indicator Cheat Sheet Accordion -->
+    <details class="mb-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <summary class="px-5 py-3.5 cursor-pointer font-bold text-sm sm:text-base text-slate-800 flex items-center justify-between hover:bg-slate-50 transition select-none">
+        <span class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs rounded-md bg-indigo-100 text-indigo-700 font-bold">Quick Reference</span>
+          Lab Manual Equations, Indicators &amp; Color Changes Summary
+        </span>
+        <span class="text-xs font-semibold text-indigo-600">Click to toggle</span>
+      </summary>
+      <div class="p-5 border-t border-slate-200 bg-slate-50/70 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-300 text-slate-700 bg-slate-100">
+              <th class="py-2.5 px-3 font-bold">Exp</th>
+              <th class="py-2.5 px-3 font-bold">Titration / Reaction</th>
+              <th class="py-2.5 px-3 font-bold">Mole Ratio</th>
+              <th class="py-2.5 px-3 font-bold">Indicator</th>
+              <th class="py-2.5 px-3 font-bold">End Point Color Change</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="py-2 px-3 font-bold text-teal-700">Exp 1</td>
+              <td class="py-2 px-3">Na<sub>2</sub>CO<sub>3</sub> + 2HCl &rarr; 2NaCl + H<sub>2</sub>O + CO<sub>2</sub></td>
+              <td class="py-2 px-3 font-mono">1 Na<sub>2</sub>CO<sub>3</sub> : 2 HCl</td>
+              <td class="py-2 px-3">Methyl orange</td>
+              <td class="py-2 px-3">Yellow &rarr; Red / Pinkish-red</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-bold text-teal-700">Exp 2</td>
+              <td class="py-2 px-3">2NaOH + H<sub>2</sub>A &rarr; Na<sub>2</sub>A + 2H<sub>2</sub>O</td>
+              <td class="py-2 px-3 font-mono">2 NaOH : 1 H<sub>2</sub>A</td>
+              <td class="py-2 px-3">Phenolphthalein</td>
+              <td class="py-2 px-3">Colorless &rarr; Permanent faint pink</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-bold text-teal-700">Exp 3</td>
+              <td class="py-2 px-3">2KMnO<sub>4</sub> + 5H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> + 3H<sub>2</sub>SO<sub>4</sub> &rarr; K<sub>2</sub>SO<sub>4</sub> + 2MnSO<sub>4</sub> + 10CO<sub>2</sub> + 8H<sub>2</sub>O</td>
+              <td class="py-2 px-3 font-mono">2 KMnO<sub>4</sub> : 5 H<sub>2</sub>C<sub>2</sub>O<sub>4</sub></td>
+              <td class="py-2 px-3">KMnO<sub>4</sub> (Self-indicator)</td>
+              <td class="py-2 px-3">Colorless &rarr; Faint permanent pink (at 60–75&deg;C)</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-bold text-teal-700">Exp 4</td>
+              <td class="py-2 px-3">2KMnO<sub>4</sub> + 10FeSO<sub>4</sub> + 8H<sub>2</sub>SO<sub>4</sub> &rarr; 2MnSO<sub>4</sub> + 5Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + K<sub>2</sub>SO<sub>4</sub> + 8H<sub>2</sub>O</td>
+              <td class="py-2 px-3 font-mono">1 KMnO<sub>4</sub> : 5 Fe<sup>2+</sup></td>
+              <td class="py-2 px-3">KMnO<sub>4</sub> (Self-indicator)</td>
+              <td class="py-2 px-3">Colorless/pale &rarr; Permanent light pink</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-bold text-teal-700">Exp 5</td>
+              <td class="py-2 px-3">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> + 6KI + 14HCl &rarr; 3I<sub>2</sub>; &nbsp; I<sub>2</sub> + 2Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> &rarr; 2NaI + Na<sub>2</sub>S<sub>4</sub>O<sub>6</sub></td>
+              <td class="py-2 px-3 font-mono">1 K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> : 6 Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></td>
+              <td class="py-2 px-3">Starch (added at pale yellow)</td>
+              <td class="py-2 px-3">Deep violet &rarr; Light green / light blue (Cr<sup>3+</sup>)</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-bold text-teal-700">Exp 6</td>
+              <td class="py-2 px-3">Me<sup>2+</sup> + H<sub>2</sub>EDTA<sup>2&minus;</sup> &rarr; MeEDTA<sup>2&minus;</sup> + 2H<sup>+</sup> (pH ~10 buffer)</td>
+              <td class="py-2 px-3 font-mono">1 Me<sup>2+</sup> : 1 EDTA</td>
+              <td class="py-2 px-3">Eriochrome Black T (EBT)</td>
+              <td class="py-2 px-3">Wine red &rarr; Pure blue</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-bold text-teal-700">Exp 7</td>
+              <td class="py-2 px-3">CH<sub>3</sub>COOH + NaOH &rarr; CH<sub>3</sub>COONa + H<sub>2</sub>O</td>
+              <td class="py-2 px-3 font-mono">1 CH<sub>3</sub>COOH : 1 NaOH</td>
+              <td class="py-2 px-3">Phenolphthalein</td>
+              <td class="py-2 px-3">Colorless &rarr; Faint permanent pink</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <!-- MCQ Cards Container -->
+    <div id="mcq-container" class="space-y-5">
+      <!-- MCQ cards rendered here -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <p class="text-lg font-bold text-slate-700">No matching questions found</p>
+      <p class="text-sm text-slate-500 mt-1">Try clearing your search filter or selecting "All Experiments".</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-12 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>Generated from East West University Chemistry Lab Manual (Experiments 1–7).</p>
+      <p>Use the <strong class="text-amber-400">Download Webpage (.html)</strong> button at the top to save an offline copy with all questions &amp; reveal buttons.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Complete Question Bank covering all 7 Experiments (56 High-Yield MCQs)
+    const experiments = [
+      { id: 'all', label: 'All Experiments (56)', desc: 'Showing all 56 MCQs across Experiments 1 to 7' },
+      { id: 1, label: 'Exp 1: HCl vs Na₂CO₃', desc: 'Experiment 1: Standardization of a Strong Acid (HCl) with a Weak Base (Na₂CO₃)' },
+      { id: 2, label: 'Exp 2: Diprotic Acid', desc: 'Experiment 2: Determination of the Molar Mass of an Unknown Diprotic Acid using NaOH' },
+      { id: 3, label: 'Exp 3: KMnO₄ vs H₂C₂O₄', desc: 'Experiment 3: Standardization of KMnO₄ Solution with Standard H₂C₂O₄ Solution' },
+      { id: 4, label: 'Exp 4: Ferrous Ion (Fe²⁺)', desc: 'Experiment 4: Estimation of Ferrous ion (Fe²⁺) by a Standard KMnO₄ Solution' },
+      { id: 5, label: 'Exp 5: Iodometry (Na₂S₂O₃)', desc: 'Experiment 5: Standardization of Na₂S₂O₃ Solution with a Standard K₂Cr₂O₇ Solution' },
+      { id: 6, label: 'Exp 6: Water Hardness', desc: 'Experiment 6: Determination of Total Hardness of Supplied Water Sample (EDTA)' },
+      { id: 7, label: 'Exp 7: Vinegar (CH₃COOH)', desc: 'Experiment 7: Determination of Acetic Acid Content in Commercial Vinegar' }
+    ];
+
+    const mcqData = [
+      // ==================== EXPERIMENT 1 ====================
+      {
+        id: 1,
+        exp: 1,
+        tag: "Stoichiometry",
+        q: "In Experiment 1, what is the overall stoichiometric molar ratio between Na<sub>2</sub>CO<sub>3</sub> and HCl during complete neutralization?",
+        options: [
+          "1 mol Na<sub>2</sub>CO<sub>3</sub> : 1 mol HCl",
+          "1 mol Na<sub>2</sub>CO<sub>3</sub> : 2 mol HCl",
+          "2 mol Na<sub>2</sub>CO<sub>3</sub> : 1 mol HCl",
+          "2 mol Na<sub>2</sub>CO<sub>3</sub> : 5 mol HCl"
+        ],
+        answer: 1,
+        explanation: "According to the overall equation Na<sub>2</sub>CO<sub>3(aq)</sub> + 2HCl<sub>(aq)</sub> &rarr; 2NaCl<sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub> + CO<sub>2(g)</sub>, 1 mole of Na<sub>2</sub>CO<sub>3</sub> reacts with 2 moles of HCl. Hence, (M<sub>HCl</sub> &times; V<sub>HCl</sub>) = 2 &times; (M<sub>Na2CO3</sub> &times; V<sub>Na2CO3</sub>)."
+      },
+      {
+        id: 2,
+        exp: 1,
+        tag: "Reaction Mechanism",
+        q: "The reaction of sodium carbonate (Na<sub>2</sub>CO<sub>3</sub>) with HCl occurs in two steps. What intermediate salt is formed in the first step?",
+        options: [
+          "NaOH (Sodium hydroxide)",
+          "NaHCO<sub>3</sub> (Sodium bicarbonate)",
+          "H<sub>2</sub>CO<sub>3</sub> (Carbonic acid)",
+          "Na<sub>2</sub>O (Sodium oxide)"
+        ],
+        answer: 1,
+        explanation: "Step 1: Na<sub>2</sub>CO<sub>3(aq)</sub> + HCl<sub>(aq)</sub> &rarr; NaHCO<sub>3(aq)</sub> + NaCl<sub>(aq)</sub>. Step 2: NaHCO<sub>3(aq)</sub> + HCl<sub>(aq)</sub> &rarr; NaCl<sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub> + CO<sub>2(g)</sub>."
+      },
+      {
+        id: 3,
+        exp: 1,
+        tag: "Solution Preparation",
+        q: "To prepare 250 mL of a standard 0.05 M Na<sub>2</sub>CO<sub>3</sub> solution (Molar mass = 106 g/mol), how much anhydrous Na<sub>2</sub>CO<sub>3</sub> must be weighed?",
+        options: [
+          "0.530 g",
+          "1.060 g",
+          "1.325 g",
+          "2.650 g"
+        ],
+        answer: 2,
+        explanation: "Using W = (S &times; M &times; V) / 1000 = (0.05 &times; 106 &times; 250) / 1000 = 1.325 g."
+      },
+      {
+        id: 4,
+        exp: 1,
+        tag: "Indicator & End Point",
+        q: "Which indicator is used in the standardization of HCl with Na<sub>2</sub>CO<sub>3</sub>, and what is the color change at the end point?",
+        options: [
+          "Phenolphthalein; pink to colorless",
+          "Methyl orange; yellow to red (pinkish-red)",
+          "Methyl orange; red to yellow",
+          "Eriochrome Black T; wine red to pure blue"
+        ],
+        answer: 1,
+        explanation: "Adding 2 drops of methyl orange to basic Na<sub>2</sub>CO<sub>3</sub> turns the solution yellow. Titrating with HCl changes the color from yellow to red/pinkish-red at the acidic end point (pH range 3.1–4.4)."
+      },
+      {
+        id: 5,
+        exp: 1,
+        tag: "Practice Question",
+        q: "Why is methyl orange chosen instead of phenolphthalein for the complete titration of Na<sub>2</sub>CO<sub>3</sub> with HCl?",
+        options: [
+          "Because Na<sub>2</sub>CO<sub>3</sub> is a strong acid",
+          "Because CO<sub>2</sub> dissolved in water makes the equivalence point slightly acidic (pH ~3.8), matching methyl orange's transition range",
+          "Because phenolphthalein reacts irreversibly with Cl<sup>&minus;</sup> ions",
+          "Because methyl orange acts as a redox self-indicator"
+        ],
+        answer: 1,
+        explanation: "Phenolphthalein changes color at pH 8.3–10, which only detects the first half-neutralization (conversion of CO<sub>3</sub><sup>2&minus;</sup> to HCO<sub>3</sub><sup>&minus;</sup>). Methyl orange (pH 3.1–4.4) detects complete neutralization to H<sub>2</sub>CO<sub>3</sub> / CO<sub>2</sub> + H<sub>2</sub>O."
+      },
+      {
+        id: 6,
+        exp: 1,
+        tag: "Practice Question",
+        q: "In Experiment 1, anhydrous Na<sub>2</sub>CO<sub>3</sub> is classified as a ________ standard substance, whereas HCl is a ________ standard substance.",
+        options: [
+          "secondary; primary",
+          "primary; secondary",
+          "primary; primary",
+          "secondary; secondary"
+        ],
+        answer: 1,
+        explanation: "Anhydrous Na<sub>2</sub>CO<sub>3</sub> is pure, non-hygroscopic, stable, and has a relatively high molar mass (106 g/mol), making it a primary standard. HCl gas escapes easily from concentrated solutions, so its exact concentration must be determined by standardization (secondary standard)."
+      },
+      {
+        id: 7,
+        exp: 1,
+        tag: "Practice Question",
+        q: "What is the key difference between the 'equivalence point' and the 'end point' in a titration?",
+        options: [
+          "Equivalence point is when the indicator changes color; end point is when moles of acid equal moles of base",
+          "Equivalence point is the theoretical point where chemically equivalent amounts of reactants have reacted; end point is when the indicator shows a physical color change",
+          "They are always identical in every titration without any titration error",
+          "End point occurs before adding any titrant from the burette"
+        ],
+        answer: 1,
+        explanation: "The equivalence point is the exact stoichiometric point of neutralization, whereas the end point is the experimentally observed point where the indicator changes color."
+      },
+      {
+        id: 8,
+        exp: 1,
+        tag: "Numerical Calculation",
+        q: "If 10.0 mL of 0.05 M Na<sub>2</sub>CO<sub>3</sub> requires an average volume of 12.23 mL of HCl for complete neutralization, what is the molarity of the HCl solution?",
+        options: [
+          "0.0409 M",
+          "0.0612 M",
+          "0.0818 M",
+          "0.1223 M"
+        ],
+        answer: 2,
+        explanation: "M<sub>HCl</sub> = (2 &times; M<sub>Na2CO3</sub> &times; V<sub>Na2CO3</sub>) / V<sub>HCl</sub> = (2 &times; 0.05 &times; 10.0) / 12.23 = 1.0 / 12.23 &approx; 0.0818 M (approx. 0.082 M in the lab report)."
+      },
+
+      // ==================== EXPERIMENT 2 ====================
+      {
+        id: 9,
+        exp: 2,
+        tag: "Definitions",
+        q: "Which of the following is a diprotic acid?",
+        options: [
+          "Hydrochloric acid (HCl)",
+          "Nitric acid (HNO<sub>3</sub>)",
+          "Acetic acid (CH<sub>3</sub>COOH)",
+          "Oxalic acid (H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>) or Sulfuric acid (H<sub>2</sub>SO<sub>4</sub>)"
+        ],
+        answer: 3,
+        explanation: "HCl, HNO<sub>3</sub>, and CH<sub>3</sub>COOH are monoprotic acids (donate 1 proton per molecule). A diprotic acid (H<sub>2</sub>A) donates two protons (H<sup>+</sup>) per molecule in aqueous solution."
+      },
+      {
+        id: 10,
+        exp: 2,
+        tag: "Stoichiometry",
+        q: "For the titration of an unknown diprotic acid (H<sub>2</sub>A) with NaOH, which stoichiometric relation holds true?",
+        options: [
+          "M<sub>HA</sub> &times; V<sub>HA</sub> = M<sub>NaOH</sub> &times; V<sub>NaOH</sub>",
+          "2 &times; (M<sub>HA</sub> &times; V<sub>HA</sub>) = (M<sub>NaOH</sub> &times; V<sub>NaOH</sub>)",
+          "(M<sub>HA</sub> &times; V<sub>HA</sub>) = 2 &times; (M<sub>NaOH</sub> &times; V<sub>NaOH</sub>)",
+          "3 &times; (M<sub>HA</sub> &times; V<sub>HA</sub>) = (M<sub>NaOH</sub> &times; V<sub>NaOH</sub>)"
+        ],
+        answer: 1,
+        explanation: "Since 2NaOH + H<sub>2</sub>A &rarr; Na<sub>2</sub>A + 2H<sub>2</sub>O, 2 moles of NaOH react with 1 mole of H<sub>2</sub>A. Thus, M<sub>NaOH</sub>V<sub>NaOH</sub> / M<sub>HA</sub>V<sub>HA</sub> = 2/1, giving 2 &times; (M<sub>HA</sub> &times; V<sub>HA</sub>) = M<sub>NaOH</sub> &times; V<sub>NaOH</sub>."
+      },
+      {
+        id: 11,
+        exp: 2,
+        tag: "Solution Preparation",
+        q: "How many grams of NaOH (Molar mass = 40 g/mol) are required to prepare 250 mL of 0.1 M NaOH solution?",
+        options: [
+          "0.400 g",
+          "1.000 g",
+          "2.000 g",
+          "4.000 g"
+        ],
+        answer: 1,
+        explanation: "W = (S &times; M &times; V) / 1000 = (0.1 &times; 40 &times; 250) / 1000 = 1.000 g."
+      },
+      {
+        id: 12,
+        exp: 2,
+        tag: "Indicator & End Point",
+        q: "Which indicator is used when titrating a weak diprotic acid (H<sub>2</sub>A) with NaOH, and what color indicates the end point?",
+        options: [
+          "Phenolphthalein; colorless to permanent light pink",
+          "Methyl orange; yellow to red",
+          "Starch; colorless to deep blue",
+          "Phenolphthalein; pink to colorless"
+        ],
+        answer: 0,
+        explanation: "2 drops of phenolphthalein are added to the acid in the conical flask (colorless). At the end point, a single excess drop of NaOH produces a permanent light pink color."
+      },
+      {
+        id: 13,
+        exp: 2,
+        tag: "Practice Question",
+        q: "Why is phenolphthalein a suitable indicator for titrating a weak acid against a strong base (NaOH)?",
+        options: [
+          "Because the equivalence point lies in the acidic pH range (pH 3–4)",
+          "Because the salt formed hydrolyzes to give a basic solution (pH > 7) at the equivalence point, matching phenolphthalein's pH transition range (8.3–10.0)",
+          "Because phenolphthalein is a strong oxidizing agent",
+          "Because NaOH destroys methyl orange immediately"
+        ],
+        answer: 1,
+        explanation: "Titration of a weak acid with a strong base produces a conjugate base that hydrolyzes in water, yielding an equivalence point pH around 8.5–9.5, right inside phenolphthalein's color-change range (8.3–10.0)."
+      },
+      {
+        id: 14,
+        exp: 2,
+        tag: "Numerical Calculation",
+        q: "In Experiment 2, 10.0 mL of an unknown diprotic acid (H<sub>2</sub>A) requires 10.2 mL of 0.1 M NaOH. What is the molarity of the H<sub>2</sub>A solution?",
+        options: [
+          "0.102 M",
+          "0.051 M",
+          "0.204 M",
+          "0.0255 M"
+        ],
+        answer: 1,
+        explanation: "M<sub>acid</sub> = (M<sub>base</sub> &times; V<sub>base</sub>) / (2 &times; V<sub>acid</sub>) = (0.1 &times; 10.2) / (2 &times; 10.0) = 1.02 / 20 = 0.051 mol/L."
+      },
+      {
+        id: 15,
+        exp: 2,
+        tag: "Numerical Calculation",
+        q: "If 6.3 g of an unknown diprotic acid (H<sub>2</sub>A) is dissolved in 1000 mL of solution and its molarity is found to be 0.051 M, what is its experimental molar mass?",
+        options: [
+          "63.00 g/mol",
+          "98.08 g/mol",
+          "123.53 g/mol",
+          "126.07 g/mol"
+        ],
+        answer: 2,
+        explanation: "Molar Mass = (Weight taken per liter) / n = 6.3 g / 0.051 mol = 123.53 g/mol (close to oxalic acid dihydrate, H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>&middot;2H<sub>2</sub>O, theoretical molar mass 126.07 g/mol)."
+      },
+      {
+        id: 16,
+        exp: 2,
+        tag: "Concept Check",
+        q: "Which of the following acids is a triprotic acid?",
+        options: [
+          "H<sub>2</sub>SO<sub>4</sub>",
+          "CH<sub>3</sub>COOH",
+          "H<sub>3</sub>PO<sub>4</sub>",
+          "HNO<sub>3</sub>"
+        ],
+        answer: 2,
+        explanation: "Phosphoric acid (H<sub>3</sub>PO<sub>4</sub>) has three ionizable hydrogen atoms per molecule, making it a triprotic acid."
+      },
+
+      // ==================== EXPERIMENT 3 ====================
+      {
+        id: 17,
+        exp: 3,
+        tag: "Redox Half-Reactions",
+        q: "In the acidic redox titration of KMnO<sub>4</sub> with oxalic acid (H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>), how many electrons are gained by one MnO<sub>4</sub><sup>&minus;</sup> ion?",
+        options: [
+          "2 electrons",
+          "3 electrons",
+          "5 electrons",
+          "7 electrons"
+        ],
+        answer: 2,
+        explanation: "Reduction half-reaction: MnO<sub>4</sub><sup>&minus;</sup> + 8H<sup>+</sup> + 5e<sup>&minus;</sup> &rarr; Mn<sup>2+</sup> + 4H<sub>2</sub>O. Manganese changes oxidation state from +7 to +2, gaining 5 electrons."
+      },
+      {
+        id: 18,
+        exp: 3,
+        tag: "Stoichiometry",
+        q: "What is the balanced molar ratio between KMnO<sub>4</sub> and H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> in Experiment 3?",
+        options: [
+          "1 mol KMnO<sub>4</sub> : 5 mol H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>",
+          "2 mol KMnO<sub>4</sub> : 5 mol H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>",
+          "5 mol KMnO<sub>4</sub> : 2 mol H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>",
+          "1 mol KMnO<sub>4</sub> : 2 mol H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>"
+        ],
+        answer: 1,
+        explanation: "2KMnO<sub>4</sub> + 5H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> + 3H<sub>2</sub>SO<sub>4</sub> &rarr; K<sub>2</sub>SO<sub>4</sub> + 2MnSO<sub>4</sub> + 10CO<sub>2</sub> + 8H<sub>2</sub>O. Thus, (M<sub>KMnO4</sub> &times; V<sub>KMnO4</sub>) / (M<sub>H2C2O4</sub> &times; V<sub>H2C2O4</sub>) = 2/5."
+      },
+      {
+        id: 19,
+        exp: 3,
+        tag: "Solution Preparation",
+        q: "To prepare 250 mL of 0.05 M standard oxalic acid (H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>&middot;2H<sub>2</sub>O, molar mass = 126 g/mol), what mass of crystals is weighed?",
+        options: [
+          "0.788 g",
+          "1.325 g",
+          "1.575 g",
+          "3.150 g"
+        ],
+        answer: 2,
+        explanation: "W = (S &times; M &times; V) / 1000 = (0.05 &times; 126 &times; 250) / 1000 = 1.575 g."
+      },
+      {
+        id: 20,
+        exp: 3,
+        tag: "Practice Question",
+        q: "Why is no external indicator required in permanganate titrations (Experiments 3 and 4)?",
+        options: [
+          "Because oxalic acid turns blue when oxidized",
+          "Because KMnO<sub>4</sub> acts as a self-indicator; intensely purple MnO<sub>4</sub><sup>&minus;</sup> turns colorless Mn<sup>2+</sup> until one excess drop imparts a faint permanent pink color",
+          "Because H<sub>2</sub>SO<sub>4</sub> acts as the color indicator",
+          "Because CO<sub>2</sub> bubbles stop at the equivalence point"
+        ],
+        answer: 1,
+        explanation: "KMnO<sub>4</sub> is intensely dark purple, while its reduced product Mn<sup>2+</sup> is virtually colorless in dilute solution. At the end point, a single excess drop of KMnO<sub>4</sub> turns the solution faint permanent pink."
+      },
+      {
+        id: 21,
+        exp: 3,
+        tag: "Procedure & Temperature",
+        q: "Before titrating acidified H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> with KMnO<sub>4</sub>, to what temperature range must the solution be heated?",
+        options: [
+          "25–30 &deg;C (room temperature)",
+          "40–45 &deg;C",
+          "60–75 &deg;C",
+          "100 &deg;C (vigorous boiling)"
+        ],
+        answer: 2,
+        explanation: "The acidified oxalic acid solution is heated in a water bath for 5 minutes to about 60–75 &deg;C before titration."
+      },
+      {
+        id: 22,
+        exp: 3,
+        tag: "Practice Question",
+        q: "What happens if the titration of KMnO<sub>4</sub> against oxalic acid is conducted at room temperature instead of heating to 60–75 &deg;C?",
+        options: [
+          "The reaction is extremely slow initially because breaking C–C bonds requires activation energy (until Mn<sup>2+</sup> forms to autocatalyze it), causing false premature pink endpoints",
+          "KMnO<sub>4</sub> evaporates immediately at room temperature",
+          "Oxalic acid precipitates out as a solid",
+          "No reaction occurs even after 24 hours"
+        ],
+        answer: 0,
+        explanation: "At room temperature, the reaction between MnO<sub>4</sub><sup>&minus;</sup> and C<sub>2</sub>O<sub>4</sub><sup>2&minus;</sup> is kinetically very slow until enough Mn<sup>2+</sup> is generated to act as an autocatalyst. Heating to 60–75 &deg;C speeds up the initial reaction."
+      },
+      {
+        id: 23,
+        exp: 3,
+        tag: "Reagent Selection",
+        q: "Why is dilute H<sub>2</sub>SO<sub>4</sub> used to acidify the medium in KMnO<sub>4</sub> titrations rather than HCl or HNO<sub>3</sub>?",
+        options: [
+          "HCl is too weak an acid",
+          "KMnO<sub>4</sub> would oxidize Cl<sup>&minus;</sup> (from HCl) to Cl<sub>2</sub> gas, while HNO<sub>3</sub> is itself a strong oxidizing agent that would interfere",
+          "H<sub>2</sub>SO<sub>4</sub> acts as a reducing agent",
+          "HCl forms an insoluble precipitate with K<sup>+</sup>"
+        ],
+        answer: 1,
+        explanation: "H<sub>2</sub>SO<sub>4</sub> provides H<sup>+</sup> ions without being oxidized by KMnO<sub>4</sub> or acting as a competing oxidizing agent."
+      },
+      {
+        id: 24,
+        exp: 3,
+        tag: "Numerical Calculation",
+        q: "If 10.0 mL of 0.05 M H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> requires 10.03 mL of KMnO<sub>4</sub> solution, what is the molarity of KMnO<sub>4</sub>?",
+        options: [
+          "0.01994 M",
+          "0.04985 M",
+          "0.1246 M",
+          "0.0250 M"
+        ],
+        answer: 0,
+        explanation: "M<sub>KMnO4</sub> = (2/5) &times; (10.0 &times; 0.05) / 10.03 = 0.20 / 10.03 = 0.01994 mol/L."
+      },
+
+      // ==================== EXPERIMENT 4 ====================
+      {
+        id: 25,
+        exp: 4,
+        tag: "Stoichiometry",
+        q: "In Experiment 4, how many moles of FeSO<sub>4</sub> (Fe<sup>2+</sup>) react with 1 mole of KMnO<sub>4</sub> in acidic medium?",
+        options: [
+          "1 mole",
+          "2 moles",
+          "5 moles",
+          "10 moles"
+        ],
+        answer: 2,
+        explanation: "2KMnO<sub>4</sub> + 10FeSO<sub>4</sub> + 8H<sub>2</sub>SO<sub>4</sub> &rarr; 2MnSO<sub>4</sub> + 5Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + K<sub>2</sub>SO<sub>4</sub> + 8H<sub>2</sub>O. Dividing by 2 gives 1 mol KMnO<sub>4</sub> &equiv; 5 mol FeSO<sub>4</sub>."
+      },
+      {
+        id: 26,
+        exp: 4,
+        tag: "Oxidation Half-Reaction",
+        q: "During the titration with KMnO<sub>4</sub>, what happens to the ferrous ion (Fe<sup>2+</sup>)?",
+        options: [
+          "It is reduced to metallic Fe(s) by gaining 2 electrons",
+          "It is oxidized to ferric ion (Fe<sup>3+</sup>) by losing 1 electron",
+          "It is oxidized to FeO<sub>4</sub><sup>2&minus;</sup> by losing 4 electrons",
+          "Its oxidation state remains unchanged"
+        ],
+        answer: 1,
+        explanation: "Oxidation half-reaction: Fe<sup>2+</sup> &rarr; Fe<sup>3+</sup> + e<sup>&minus;</sup> (or 10Fe<sup>2+</sup> &rarr; 10Fe<sup>3+</sup> + 10e<sup>&minus;</sup>)."
+      },
+      {
+        id: 27,
+        exp: 4,
+        tag: "Practice Question",
+        q: "What is the equivalent weight of KMnO<sub>4</sub> (Molar mass = 158.03 g/mol) in an acidic medium?",
+        options: [
+          "158.03 g/equiv",
+          "79.02 g/equiv",
+          "52.68 g/equiv",
+          "31.61 g/equiv"
+        ],
+        answer: 3,
+        explanation: "In acidic medium, MnO<sub>4</sub><sup>&minus;</sup> gains 5 electrons (n-factor = 5). Equivalent weight = Molar Mass / 5 = 158.03 / 5 = 31.61 g/equiv."
+      },
+      {
+        id: 28,
+        exp: 4,
+        tag: "Practice Question",
+        q: "How much KMnO<sub>4</sub> (Molar mass = 158.03 g/mol) is needed to prepare 350 mL of a 0.003 M KMnO<sub>4</sub> solution?",
+        options: [
+          "0.166 g",
+          "0.474 g",
+          "1.659 g",
+          "0.055 g"
+        ],
+        answer: 0,
+        explanation: "W = (S &times; M &times; V) / 1000 = (0.003 &times; 158.03 &times; 350) / 1000 = 0.1659 g &approx; 0.166 g."
+      },
+      {
+        id: 29,
+        exp: 4,
+        tag: "Procedure Comparison",
+        q: "Unlike Experiment 3 (oxalic acid), does the titration of Fe<sup>2+</sup> with KMnO<sub>4</sub> in Experiment 4 require heating before titration?",
+        options: [
+          "Yes, it must be boiled at 100 &deg;C",
+          "No, the reaction between Fe<sup>2+</sup> and MnO<sub>4</sub><sup>&minus;</sup> is rapid at room temperature (heating would also oxidize Fe<sup>2+</sup> by air)",
+          "Yes, it must be heated to 80 &deg;C for 10 minutes",
+          "No, because it is carried out in an ice bath at 0 &deg;C"
+        ],
+        answer: 1,
+        explanation: "Electron transfer between Fe<sup>2+</sup> and MnO<sub>4</sub><sup>&minus;</sup> is fast at room temperature, and heating an acidic Fe<sup>2+</sup> solution in air would cause unwanted aerial oxidation of Fe<sup>2+</sup> to Fe<sup>3+</sup>."
+      },
+      {
+        id: 30,
+        exp: 4,
+        tag: "Numerical Calculation",
+        q: "10.0 mL of FeSO<sub>4</sub> solution requires 9.967 mL of 0.02 M KMnO<sub>4</sub>. What is the molarity of the FeSO<sub>4</sub> solution?",
+        options: [
+          "0.01993 M",
+          "0.04984 M",
+          "0.09967 M",
+          "0.19934 M"
+        ],
+        answer: 2,
+        explanation: "Since 1 mol KMnO<sub>4</sub> &equiv; 5 mol FeSO<sub>4</sub>, M<sub>FeSO4</sub> = (5 &times; 0.02 &times; 9.967) / 10.0 = 0.09967 M."
+      },
+      {
+        id: 31,
+        exp: 4,
+        tag: "Numerical Calculation",
+        q: "If 1000 mL of a supplied FeSO<sub>4</sub> solution has a molarity of 0.09967 M, how many grams of Fe<sup>2+</sup> ions (Atomic mass = 55.84 g/mol) are present in 1000 mL?",
+        options: [
+          "0.5565 g",
+          "2.783 g",
+          "5.565 g",
+          "15.14 g"
+        ],
+        answer: 2,
+        explanation: "Mass of Fe<sup>2+</sup> in 1000 mL = Moles &times; Molar mass = 0.09967 mol &times; 55.84 g/mol = 5.565 g."
+      },
+      {
+        id: 32,
+        exp: 4,
+        tag: "Practice Question",
+        q: "In the reaction between KMnO<sub>4</sub> and FeSO<sub>4</sub>, which species acts as the oxidant and which acts as the reductant?",
+        options: [
+          "FeSO<sub>4</sub> is the oxidant; KMnO<sub>4</sub> is the reductant",
+          "KMnO<sub>4</sub> is the oxidant (oxidizing agent); FeSO<sub>4</sub> is the reductant (reducing agent)",
+          "H<sub>2</sub>SO<sub>4</sub> is the oxidant; MnSO<sub>4</sub> is the reductant",
+          "Both KMnO<sub>4</sub> and FeSO<sub>4</sub> act as reductants"
+        ],
+        answer: 1,
+        explanation: "KMnO<sub>4</sub> accepts electrons (gets reduced from Mn<sup>+7</sup> to Mn<sup>+2</sup>), so it is the oxidant. Fe<sup>2+</sup> donates electrons (gets oxidized to Fe<sup>3+</sup>), so it is the reductant."
+      },
+
+      // ==================== EXPERIMENT 5 ====================
+      {
+        id: 33,
+        exp: 5,
+        tag: "Practice Question",
+        q: "What is the fundamental difference between 'iodometry' and 'iodimetry'?",
+        options: [
+          "Iodometry uses methyl orange; iodimetry uses phenolphthalein",
+          "Iodometry is an indirect titration of iodine (I<sub>2</sub>) liberated from I<sup>&minus;</sup> by an oxidizing agent; iodimetry is a direct titration using a standard iodine solution",
+          "Iodometry measures water hardness; iodimetry measures vinegar acidity",
+          "There is no difference; they are synonyms for the exact same procedure"
+        ],
+        answer: 1,
+        explanation: "In Experiment 5 (iodometry), K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> oxidizes excess KI to liberate an equivalent amount of I<sub>2</sub>, which is then titrated with Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>."
+      },
+      {
+        id: 34,
+        exp: 5,
+        tag: "Stoichiometry",
+        q: "In the iodometric standardization of sodium thiosulfate with potassium dichromate, 1 mole of K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> is chemically equivalent to how many moles of Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>?",
+        options: [
+          "2 moles",
+          "3 moles",
+          "5 moles",
+          "6 moles"
+        ],
+        answer: 3,
+        explanation: "1 mol K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> liberates 3 mol I<sub>2</sub>, and 3 mol I<sub>2</sub> react with 6 mol Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>. Thus, 1 mol K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> &equiv; 3 mol I<sub>2</sub> &equiv; 6 mol Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>."
+      },
+      {
+        id: 35,
+        exp: 5,
+        tag: "Chemical Products",
+        q: "When iodine (I<sub>2</sub>) oxidizes sodium thiosulfate (Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>) during titration, what sulfur-containing product is formed?",
+        options: [
+          "Na<sub>2</sub>SO<sub>4</sub> (Sodium sulfate)",
+          "Na<sub>2</sub>S<sub>4</sub>O<sub>6</sub> (Sodium tetrathionate)",
+          "Na<sub>2</sub>SO<sub>3</sub> (Sodium sulfite)",
+          "H<sub>2</sub>S (Hydrogen sulfide)"
+        ],
+        answer: 1,
+        explanation: "2Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> + I<sub>2</sub> &rarr; 2NaI + Na<sub>2</sub>S<sub>4</sub>O<sub>6</sub> (sodium tetrathionate)."
+      },
+      {
+        id: 36,
+        exp: 5,
+        tag: "Practice Question",
+        q: "Why is NaHCO<sub>3</sub> added along with concentrated HCl before adding K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> and KI in Experiment 5?",
+        options: [
+          "To neutralize all the acid in the flask",
+          "To react with HCl and release CO<sub>2</sub> gas, creating an inert blanket that expels air (O<sub>2</sub>) and prevents aerial oxidation of I<sup>&minus;</sup>",
+          "To act as the primary oxidizing agent",
+          "To precipitate Cr<sup>3+</sup> ions"
+        ],
+        answer: 1,
+        explanation: "NaHCO<sub>3</sub> + HCl &rarr; NaCl + H<sub>2</sub>O + CO<sub>2(g)</sub>. The dense CO<sub>2</sub> gas displaces oxygen from the flask so O<sub>2</sub> cannot oxidize I<sup>&minus;</sup> to extra I<sub>2</sub>."
+      },
+      {
+        id: 37,
+        exp: 5,
+        tag: "Practice Question",
+        q: "Why is the reaction mixture covered and kept in a dark place for about 5 minutes after adding KI?",
+        options: [
+          "Because K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> explodes in bright light",
+          "To allow the relatively slow oxidation of I<sup>&minus;</sup> by Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup> to go to completion while preventing light-catalyzed aerial oxidation of I<sup>&minus;</sup> to I<sub>2</sub>",
+          "To cool the solution below freezing",
+          "Because starch decomposes in sunlight"
+        ],
+        answer: 1,
+        explanation: "Sunlight accelerates the unwanted side-reaction 4I<sup>&minus;</sup> + O<sub>2</sub> + 4H<sup>+</sup> &rarr; 2I<sub>2</sub> + 2H<sub>2</sub>O, which would falsely increase the liberated I<sub>2</sub>."
+      },
+      {
+        id: 38,
+        exp: 5,
+        tag: "Practice Question",
+        q: "Why is starch indicator added near the end of the titration (when the brown iodine solution fades to pale yellow) rather than at the very beginning?",
+        options: [
+          "Starch does not dissolve in dark brown solutions",
+          "At high iodine concentrations, starch forms a stable, water-insoluble starch–iodine complex that reacts very slowly with thiosulfate, causing a sluggish/inaccurate end point",
+          "Starch reacts with K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> to produce toxic gas",
+          "Starch turns red in acidic solution if added early"
+        ],
+        answer: 1,
+        explanation: "Adding starch only when the solution is pale yellow ensures low [I<sub>2</sub>], yielding a sharp, reversible color change from deep violet/blue-black to light green/blue."
+      },
+      {
+        id: 39,
+        exp: 5,
+        tag: "End Point Color",
+        q: "In Experiment 5, what is the exact color transition at the final end point after adding starch?",
+        options: [
+          "Colorless to permanent pink",
+          "Deep violet (blue-black) to light green or light blue",
+          "Wine red to pure blue",
+          "Yellow to brick red"
+        ],
+        answer: 1,
+        explanation: "Adding starch to pale-yellow triiodide produces a deep violet starch–I<sub>3</sub><sup>&minus;</sup> complex. When all I<sub>2</sub> is consumed by Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>, the violet vanishes, leaving the pale green/blue color of Cr<sup>3+</sup> (CrCl<sub>3</sub>)."
+      },
+      {
+        id: 40,
+        exp: 5,
+        tag: "Numerical Calculation",
+        q: "To prepare 250 mL of 0.01 M K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (Molar mass = 294 g/mol), what mass of K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> is weighed, and what is the molarity of Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> if 10.0 mL of this K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> requires 12.23 mL of Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>?",
+        options: [
+          "0.735 g K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>; 0.0491 M Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>",
+          "1.470 g K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>; 0.0082 M Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>",
+          "0.735 g K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>; 0.0082 M Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>",
+          "2.940 g K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>; 0.0600 M Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>"
+        ],
+        answer: 0,
+        explanation: "W = (0.01 &times; 294 &times; 250)/1000 = 0.735 g. M<sub>Na2S2O3</sub> = (6 &times; 0.01 &times; 10.0) / 12.23 = 0.60 / 12.23 = 0.0491 mol/L."
+      },
+
+      // ==================== EXPERIMENT 6 ====================
+      {
+        id: 41,
+        exp: 6,
+        tag: "Water Hardness Basics",
+        q: "Total hardness of water is primarily caused by which dissolved metal ions, and in what standard unit is it expressed?",
+        options: [
+          "Na<sup>+</sup> and K<sup>+</sup>; expressed in mol/L of NaCl",
+          "Ca<sup>2+</sup> and Mg<sup>2+</sup>; expressed in mg/L (or ppm) of CaCO<sub>3</sub>",
+          "Fe<sup>2+</sup> and Mn<sup>2+</sup>; expressed in g/L of FeSO<sub>4</sub>",
+          "Cl<sup>&minus;</sup> and SO<sub>4</sub><sup>2&minus;</sup>; expressed in % by volume"
+        ],
+        answer: 1,
+        explanation: "Water hardness is the concentration of dissolved multivalent cations, mainly Ca<sup>2+</sup> and Mg<sup>2+</sup>, expressed as equivalent mg/L (ppm) of CaCO<sub>3</sub> (molar mass = 100 g/mol)."
+      },
+      {
+        id: 42,
+        exp: 6,
+        tag: "Types of Hardness",
+        q: "How do temporary hardness and permanent hardness differ?",
+        options: [
+          "Temporary hardness is caused by sulfates/chlorides; permanent hardness is caused by bicarbonates",
+          "Temporary hardness is caused by dissolved bicarbonates/carbonates (removed by boiling); permanent hardness is caused by sulfates and chlorides (cannot be removed by boiling)",
+          "Temporary hardness only affects industrial boilers; permanent hardness only affects soap lather",
+          "Both types are easily removed simply by boiling the water"
+        ],
+        answer: 1,
+        explanation: "Boiling precipitates soluble Ca(HCO<sub>3</sub>)<sub>2</sub> and Mg(HCO<sub>3</sub>)<sub>2</sub> as insoluble carbonates, removing temporary hardness, whereas sulfates and chlorides remain dissolved (permanent hardness)."
+      },
+      {
+        id: 43,
+        exp: 6,
+        tag: "Practice Question",
+        q: "What type of titration is performed in Experiment 6 using EDTA, and how many donor atoms does the EDTA ligand use to bind a metal ion?",
+        options: [
+          "Redox titration; bidentate (2 donor atoms)",
+          "Acid-base titration; tetradentate (4 donor atoms)",
+          "Complexometric titration; hexadentate (6 donor atoms: 2 N and 4 O)",
+          "Precipitation titration; monodentate (1 donor atom)"
+        ],
+        answer: 2,
+        explanation: "EDTA is a hexadentate chelating ligand (2 amine nitrogens + 4 carboxylate oxygens) that forms a stable 1:1 complex (MeEDTA<sup>2&minus;</sup>) with divalent metal ions (Me<sup>2+</sup>)."
+      },
+      {
+        id: 44,
+        exp: 6,
+        tag: "Practice Question",
+        q: "Why is 1 mL of ammonia–ammonium chloride (NH<sub>3</sub>–NH<sub>4</sub>Cl) buffer solution added during the EDTA water hardness titration?",
+        options: [
+          "To keep the pH strongly acidic (pH ~2)",
+          "To maintain an alkaline pH around 10, ensuring EDTA is sufficiently deprotonated for stable complexation and Eriochrome Black T displays sharp wine-red to blue colors",
+          "To precipitate calcium as Ca(OH)<sub>2</sub>",
+          "To oxidize Mg<sup>2+</sup> to Mg<sup>3+</sup>"
+        ],
+        answer: 1,
+        explanation: "The complexation reaction Me<sup>2+</sup> + H<sub>2</sub>EDTA<sup>2&minus;</sup> &rarr; MeEDTA<sup>2&minus;</sup> + 2H<sup>+</sup> releases H<sup>+</sup> ions. The NH<sub>3</sub>–NH<sub>4</sub>Cl buffer maintains pH ~10 so the complex stays stable and EBT works properly."
+      },
+      {
+        id: 45,
+        exp: 6,
+        tag: "Indicator & End Point",
+        q: "Which indicator is used in the EDTA determination of total water hardness, and what is the color change at the end point?",
+        options: [
+          "Eriochrome Black T (EBT); wine red to pure blue",
+          "Eriochrome Black T (EBT); pure blue to wine red",
+          "Phenolphthalein; colorless to pink",
+          "Methyl orange; yellow to red"
+        ],
+        answer: 0,
+        explanation: "Before EDTA addition, EBT forms a wine-red complex with Mg<sup>2+</sup>/Ca<sup>2+</sup>. As EDTA chelates all free metal ions, free EBT is released at pH 10, turning the solution pure blue."
+      },
+      {
+        id: 46,
+        exp: 6,
+        tag: "Water Classification",
+        q: "According to the lab manual classification table, what CaCO<sub>3</sub> concentration range defines 'Moderately hard water'?",
+        options: [
+          "0 to 60 mg/L",
+          "61 to 120 mg/L",
+          "121 to 180 mg/L",
+          "&gt; 180 mg/L"
+        ],
+        answer: 1,
+        explanation: "0–60 mg/L = Soft water; 61–120 mg/L = Moderately hard water; 121–180 mg/L = Hard water; >180 mg/L = Very hard water."
+      },
+      {
+        id: 47,
+        exp: 6,
+        tag: "Numerical Calculation",
+        q: "A 50.0 mL water sample requires an average volume of 2.67 mL of 0.01 M EDTA to reach the pure blue end point. What is the total hardness in ppm, and how is this water classified?",
+        options: [
+          "53.4 ppm (Soft water)",
+          "106.8 ppm (Moderately hard water)",
+          "133.5 ppm (Hard water)",
+          "267.0 ppm (Very hard water)"
+        ],
+        answer: 0,
+        explanation: "Hardness = (V<sub>EDTA</sub> &times; M<sub>EDTA</sub> &times; 100,000) / V<sub>water</sub> = (2.67 &times; 0.01 &times; 100,000) / 50.0 = 2670 / 50 = 53.4 ppm. Since 53.4 mg/L falls in 0–60 mg/L, it is Soft water."
+      },
+      {
+        id: 48,
+        exp: 6,
+        tag: "Formula Derivation",
+        q: "In the water hardness formula: Hardness (ppm) = (V<sub>EDTA</sub> &times; M<sub>EDTA</sub> &times; 100,000) / V<sub>water</sub>, where does the factor 100,000 come from?",
+        options: [
+          "Molar mass of EDTA (100 g/mol) &times; 1000",
+          "Molar mass of CaCO<sub>3</sub> (100 g/mol) converted to milligrams (100 &times; 1000 mg/mol = 100,000 mg/mol)",
+          "Density of water (1000 kg/m<sup>3</sup>) &times; 100",
+          "Volume of the volumetric flask (100 mL) &times; 1000"
+        ],
+        answer: 1,
+        explanation: "Since 1 mol EDTA &equiv; 1 mol CaCO<sub>3</sub> (100 g/mol), multiplying by 1000 mg/g converts grams of CaCO<sub>3</sub> into milligrams (100,000 mg/mol) to yield mg/L (ppm)."
+      },
+
+      // ==================== EXPERIMENT 7 ====================
+      {
+        id: 49,
+        exp: 7,
+        tag: "Vinegar Composition",
+        q: "What is the main acidic component of commercial vinegar, and what is its typical percentage concentration?",
+        options: [
+          "Citric acid (C<sub>6</sub>H<sub>8</sub>O<sub>7</sub>); 15–20%",
+          "Acetic acid (CH<sub>3</sub>COOH); 4–8%",
+          "Oxalic acid (H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>); 1–2%",
+          "Hydrochloric acid (HCl); 10–12%"
+        ],
+        answer: 1,
+        explanation: "Commercial vinegar is produced by the fermentation of alcohol by acetic acid bacteria and typically contains 4–8% aqueous acetic acid (CH<sub>3</sub>COOH)."
+      },
+      {
+        id: 50,
+        exp: 7,
+        tag: "Stoichiometry",
+        q: "What is the balanced molar ratio between acetic acid (CH<sub>3</sub>COOH) and sodium hydroxide (NaOH) in Experiment 7?",
+        options: [
+          "1 mol CH<sub>3</sub>COOH : 1 mol NaOH",
+          "1 mol CH<sub>3</sub>COOH : 2 mol NaOH",
+          "2 mol CH<sub>3</sub>COOH : 1 mol NaOH",
+          "1 mol CH<sub>3</sub>COOH : 3 mol NaOH"
+        ],
+        answer: 0,
+        explanation: "CH<sub>3</sub>COOH + NaOH &rarr; CH<sub>3</sub>COONa + H<sub>2</sub>O. Acetic acid is monoprotic, so it reacts in a 1:1 molar ratio with NaOH."
+      },
+      {
+        id: 51,
+        exp: 7,
+        tag: "Standardization Step",
+        q: "In Part 1 of Experiment 7, the NaOH titrant is first standardized against 10.0 mL of 0.05 M oxalic acid (H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>). What formula gives the exact molarity of NaOH?",
+        options: [
+          "M<sub>base</sub> = (M<sub>acid</sub> &times; V<sub>acid</sub>) / V<sub>base</sub>",
+          "M<sub>base</sub> = (2 &times; M<sub>acid</sub> &times; V<sub>acid</sub>) / V<sub>base</sub>",
+          "M<sub>base</sub> = (M<sub>acid</sub> &times; V<sub>acid</sub>) / (2 &times; V<sub>base</sub>)",
+          "M<sub>base</sub> = (5 &times; M<sub>acid</sub> &times; V<sub>acid</sub>) / (2 &times; V<sub>base</sub>)"
+        ],
+        answer: 1,
+        explanation: "H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> + 2NaOH &rarr; Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub> + 2H<sub>2</sub>O. Because oxalic acid is diprotic, 2 &times; M<sub>acid</sub> &times; V<sub>acid</sub> = M<sub>base</sub> &times; V<sub>base</sub>."
+      },
+      {
+        id: 52,
+        exp: 7,
+        tag: "Practice Question",
+        q: "Why is phenolphthalein used as the indicator for the titration of vinegar with NaOH?",
+        options: [
+          "Because acetic acid is a strong acid and NaOH is a weak base",
+          "Because acetic acid is a weak acid and NaOH is a strong base, resulting in a basic equivalence point (pH > 7) where phenolphthalein turns faint permanent pink",
+          "Because methyl orange reacts with acetic acid to form a precipitate",
+          "Because vinegar is naturally dark purple"
+        ],
+        answer: 1,
+        explanation: "Sodium acetate (CH<sub>3</sub>COONa) hydrolyzes at the equivalence point to produce OH<sup>&minus;</sup> ions (pH ~8.7), which aligns with phenolphthalein's transition range (8.3–10.0)."
+      },
+      {
+        id: 53,
+        exp: 7,
+        tag: "Procedure Reasoning",
+        q: "In Experiment 7, 10–12 mL of distilled water is added to the 10.0 mL vinegar sample in the conical flask before titration. How does this affect the calculated molarity of acetic acid?",
+        options: [
+          "It cuts the calculated molarity in half",
+          "It doubles the volume of NaOH needed",
+          "It has no effect on the moles of CH<sub>3</sub>COOH present; it simply dilutes any natural color in the vinegar so the faint pink end point is easier to see",
+          "It neutralizes half of the acetic acid before titration"
+        ],
+        answer: 2,
+        explanation: "Adding distilled water changes the total volume in the flask, not the total number of moles of CH<sub>3</sub>COOH pipetted (10.0 mL), so the volume of NaOH required remains unchanged while visibility improves."
+      },
+      {
+        id: 54,
+        exp: 7,
+        tag: "Numerical Calculation",
+        q: "10.0 mL of commercial vinegar requires an average of 8.767 mL of 0.1 M NaOH to reach a faint permanent pink end point. What is the molarity of CH<sub>3</sub>COOH in the vinegar?",
+        options: [
+          "0.0438 M",
+          "0.0877 M",
+          "0.1141 M",
+          "0.8767 M"
+        ],
+        answer: 1,
+        explanation: "M<sub>acid</sub> = (M<sub>base</sub> &times; V<sub>base</sub>) / V<sub>acid</sub> = (0.1 &times; 8.767) / 10.0 = 0.08767 M (or if NaOH is 1.0 M, 0.8767 M; using the manual's 0.1 M NaOH gives 0.08767 M)."
+      },
+      {
+        id: 55,
+        exp: 7,
+        tag: "Numerical Calculation",
+        q: "If a 10.0 mL vinegar sample has an acetic acid molarity of 0.8767 M (Molar mass of CH<sub>3</sub>COOH = 60 g/mol), what is the mass of CH<sub>3</sub>COOH in that 10.0 mL sample (and its % w/v)?",
+        options: [
+          "0.263 g (2.63%)",
+          "0.526 g (5.26%)",
+          "0.877 g (8.77%)",
+          "5.260 g (52.6%)"
+        ],
+        answer: 1,
+        explanation: "Mass = S &times; M &times; V &times; 10<sup>&minus;3</sup> = 0.8767 &times; 60 &times; 10.0 &times; 10<sup>&minus;3</sup> = 0.526 g in 10 mL, which corresponds to (0.526 g / 10 mL) &times; 100 = 5.26% (within the typical 4–8% commercial vinegar range)."
+      },
+      {
+        id: 56,
+        exp: 7,
+        tag: "Lab Precautions",
+        q: "Which of the following is an essential titration precaution across all 7 experiments in the lab manual?",
+        options: [
+          "Rinse the burette with distilled water only and never with the titrant solution",
+          "Leave the funnel in the top of the burette while taking readings and read the upper meniscus for colorless liquids",
+          "Ensure no air bubbles remain in the burette tip, remove the funnel before reading, and read the lower meniscus at eye level for colorless solutions",
+          "Blow out the last drop remaining inside a volumetric pipette"
+        ],
+        answer: 2,
+        explanation: "Removing air bubbles from the burette nozzle, removing the funnel so drops don't fall in mid-titration, rinsing glassware with the solution to be measured, and reading the lower meniscus at eye level (upper meniscus for dark KMnO<sub>4</sub>) prevent systematic volume errors."
+      }
+    ];
+
+    // Application State
+    let activeExp = 'all';
+    let searchQuery = '';
+    let userAnswers = {};     // { questionId: selectedOptionIndex }
+    let revealedState = {};   // { questionId: boolean }
+
+    const optionLetters = ['A', 'B', 'C', 'D'];
+
+    // Initialize App
+    function init() {
+      renderFilterTabs();
+      renderMCQs();
+      updateStats();
+    }
+
+    // Render Experiment Filter Buttons
+    function renderFilterTabs() {
+      const container = document.getElementById('filter-tabs');
+      container.innerHTML = experiments.map(exp => {
+        const isActive = String(activeExp) === String(exp.id);
+        const count = exp.id === 'all'
+          ? mcqData.length
+          : mcqData.filter(q => q.exp === exp.id).length;
+
+        const labelText = exp.id === 'all' ? `All (${count})` : `${exp.label} (${count})`;
+
+        return `
+          <button
+            onclick="selectExperiment('${exp.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border ${
+              isActive
+                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300'
+            }"
+          >
+            ${labelText}
+          </button>
+        `;
+      }).join('');
+
+      const activeObj = experiments.find(e => String(e.id) === String(activeExp));
+      const descEl = document.getElementById('active-exp-desc');
+      if (descEl && activeObj) {
+        descEl.textContent = activeObj.desc;
+      }
+    }
+
+    // Filter Handlers
+    function selectExperiment(expId) {
+      activeExp = expId;
+      renderFilterTabs();
+      renderMCQs();
+      updateStats();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderMCQs();
+      updateStats();
+    }
+
+    function getFilteredMCQs() {
+      return mcqData.filter(item => {
+        const matchesExp = activeExp === 'all' || String(item.exp) === String(activeExp);
+        if (!matchesExp) return false;
+        if (!searchQuery) return true;
+
+        const plainText = (
+          item.q + ' ' +
+          item.options.join(' ') + ' ' +
+          item.explanation + ' ' +
+          item.tag + ' exp ' + item.exp
+        ).replace(/<[^>]*>/g, '').toLowerCase();
+
+        return plainText.includes(searchQuery);
+      });
+    }
+
+    // Render Question Cards
+    function renderMCQs() {
+      const container = document.getElementById('mcq-container');
+      const emptyState = document.getElementById('empty-state');
+      const filtered = getFilteredMCQs();
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const selected = userAnswers[item.id];
+        const isRevealed = !!revealedState[item.id] || selected !== undefined;
+        const isAnswered = selected !== undefined;
+        const isCorrect = isAnswered && selected === item.answer;
+
+        // Card border accent
+        let cardBorder = 'border-slate-200';
+        if (isAnswered) {
+          cardBorder = isCorrect ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-rose-300 ring-1 ring-rose-200';
+        } else if (isRevealed) {
+          cardBorder = 'border-teal-300 ring-1 ring-teal-200';
+        }
+
+        const optionsHTML = item.options.map((optText, optIdx) => {
+          let btnClasses = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800';
+          let badgeClasses = 'bg-white border-slate-300 text-slate-700';
+          let statusIcon = '';
+
+          if (isRevealed) {
+            if (optIdx === item.answer) {
+              btnClasses = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+              badgeClasses = 'bg-emerald-600 border-emerald-600 text-white';
+              statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">Correct Answer</span>`;
+            } else if (isAnswered && optIdx === selected && selected !== item.answer) {
+              btnClasses = 'bg-rose-50 border-rose-500 text-rose-950 font-medium';
+              badgeClasses = 'bg-rose-600 border-rose-600 text-white';
+              statusIcon = `<span class="ml-auto text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md">Your Choice</span>`;
+            } else {
+              btnClasses = 'bg-slate-50/70 border-slate-200 text-slate-500';
+              badgeClasses = 'bg-slate-100 border-slate-200 text-slate-400';
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectOption(${item.id}, ${optIdx})"
+              class="option-btn w-full text-left p-3 sm:p-3.5 rounded-xl border flex items-center gap-3 cursor-pointer ${btnClasses}"
+            >
+              <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 ${badgeClasses}">
+                ${optionLetters[optIdx]}
+              </span>
+              <span class="text-sm sm:text-[15px] leading-snug">${optText}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article id="q-card-${item.id}" class="bg-white rounded-2xl border ${cardBorder} shadow-sm p-5 sm:p-6 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                  Q${item.id}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold">
+                  Experiment ${item.exp}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
+                  ${item.tag}
+                </span>
+              </div>
+
+              <!-- Individual Reveal / Hide Answer Button -->
+              <button
+                type="button"
+                onclick="toggleReveal(${item.id})"
+                class="no-print px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                  isRevealed
+                    ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
+                    : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm'
+                }"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                ${isRevealed ? 'Hide Answer' : 'Reveal Answer'}
+              </button>
+            </div>
+
+            <!-- Question Prompt -->
+            <h3 class="text-base sm:text-[17px] font-semibold text-slate-900 leading-relaxed mb-4">
+              ${item.q}
+            </h3>
+
+            <!-- Answer Choices -->
+            <div class="space-y-2.5">
+              ${optionsHTML}
+            </div>
+
+            <!-- Collapsible Explanation Box -->
+            <div class="explanation-box mt-4 p-4 rounded-xl bg-teal-50/80 border border-teal-200 text-slate-800 ${isRevealed ? 'block' : 'hidden'}">
+              <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-1">
+                <span>Answer: Option ${optionLetters[item.answer]}</span>
+                <span>•</span>
+                <span>Lab Manual Explanation</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                ${item.explanation}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Select an Option
+    function selectOption(qId, optIdx) {
+      userAnswers[qId] = optIdx;
+      revealedState[qId] = true;
+      renderMCQs();
+      updateStats();
+    }
+
+    // Toggle Individual Reveal Button
+    function toggleReveal(qId) {
+      if (revealedState[qId]) {
+        delete revealedState[qId];
+        delete userAnswers[qId];
+      } else {
+        revealedState[qId] = true;
+      }
+      renderMCQs();
+      updateStats();
+    }
+
+    // Reveal All Answers (Currently Filtered or All)
+    function revealAllAnswers() {
+      const filtered = getFilteredMCQs();
+      filtered.forEach(q => {
+        revealedState[q.id] = true;
+      });
+      renderMCQs();
+      showToast('Answers Revealed', `Revealed answers and explanations for ${filtered.length} questions.`);
+    }
+
+    // Hide All Answers
+    function hideAllAnswers() {
+      revealedState = {};
+      userAnswers = {};
+      renderMCQs();
+      updateStats();
+      showToast('Answers Hidden', 'All answers and selections have been hidden.');
+    }
+
+    // Reset Quiz
+    function resetQuiz() {
+      userAnswers = {};
+      revealedState = {};
+      searchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.value = '';
+      activeExp = 'all';
+      renderFilterTabs();
+      renderMCQs();
+      updateStats();
+      showToast('Quiz Reset', 'Your score and answers have been reset to zero.');
+    }
+
+    // Update Live Scoreboard
+    function updateStats() {
+      const filtered = getFilteredMCQs();
+      let correct = 0;
+      let incorrect = 0;
+
+      Object.keys(userAnswers).forEach(idStr => {
+        const id = Number(idStr);
+        const qObj = mcqData.find(q => q.id === id);
+        if (qObj) {
+          if (userAnswers[id] === qObj.answer) correct++;
+          else incorrect++;
+        }
+      });
+
+      const totalAnswered = correct + incorrect;
+      const unanswered = mcqData.length - totalAnswered;
+      const accuracy = totalAnswered > 0 ? Math.round((correct / totalAnswered) * 100) : 0;
+
+      document.getElementById('stat-showing').textContent = filtered.length;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-incorrect').textContent = incorrect;
+      document.getElementById('stat-unanswered').textContent = unanswered;
+      document.getElementById('stat-score').textContent = `${accuracy}%`;
+    }
+
+    // Toast Feedback Helper
+    let toastTimer = null;
+    function showToast(title, msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3500);
+    }
+
+    // Download Complete Self-Contained HTML File
+    function downloadSelfContainedHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Chemistry_Lab_MCQ_Exam_Prep.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Webpage Downloaded!', 'Saved as Chemistry_Lab_MCQ_Exam_Prep.html for offline study.');
+      } catch (err) {
+        showToast('Download Notice', 'Use Ctrl+S / Cmd+S in your browser to save this webpage.');
+      }
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
